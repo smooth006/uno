@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "author": "Kunal",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -171.3,
+      "left": -176.9,
+      "attrs": { "distance": "5" }
+    },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": -170, "left": 30, "attrs": { "volume": "0.1" } },
+    { "type": "wokwi-led", "id": "led1", "top": -170, "left": 230, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -133.6,
+      "left": 275,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "ultrasonic1:VCC", "uno:5V", "red", [ "v307", "h273.2" ] ],
+    [ "ultrasonic1:TRIG", "uno:9", "green", [ "v47", "h264.7" ] ],
+    [ "ultrasonic1:ECHO", "uno:10", "green", [ "v37", "h245.2" ] ],
+    [ "ultrasonic1:GND", "uno:GND.1", "black", [ "v27", "h197.2" ] ],
+    [ "bz1:1", "uno:GND.1", "black", [ "v26", "h61.5" ] ],
+    [ "bz1:2", "uno:8", "green", [ "v16", "h108.5" ] ],
+    [ "led1:A", "r1:1", "green", [] ],
+    [ "r1:2", "uno:6", "green", [ "v108", "h-144.3" ] ],
+    [ "led1:C", "uno:GND.1", "black", [ "v48", "h-126.5" ] ]
+  ],
+  "dependencies": {}
+}
